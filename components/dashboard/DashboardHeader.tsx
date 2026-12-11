@@ -2,14 +2,43 @@
 
 import { Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { RECENT_ORDERS, WORKSPACE } from "@/lib/dashboard-data";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import {
+  PERIOD_OPTIONS,
+  RECENT_ORDERS,
+  type PeriodKey,
+} from "@/lib/dashboard-data";
 
-export function DashboardHeader() {
+interface DashboardHeaderProps {
+  period: PeriodKey;
+  onPeriodChange: (period: PeriodKey) => void;
+}
+
+export function DashboardHeader({
+  period,
+  onPeriodChange,
+}: DashboardHeaderProps) {
+  const activeOption =
+    PERIOD_OPTIONS.find((opt) => opt.value === period) ?? PERIOD_OPTIONS[0];
+
   function handleExportCsv() {
     const header = [
       "Order ID",
       "Customer",
       "Email",
+      "City",
+      "Payment",
       "Item",
       "Status",
       "Date",
@@ -19,6 +48,8 @@ export function DashboardHeader() {
       order.id,
       order.customer,
       order.email,
+      order.city,
+      order.paymentMethod,
       order.item,
       order.status,
       order.date,
@@ -49,18 +80,46 @@ export function DashboardHeader() {
           Overview
         </h1>
         <p className="text-sm text-muted-foreground">
-          {WORKSPACE.periodLabel} · static snapshot
+          {activeOption.range} · static snapshot
         </p>
       </div>
 
-      <div className="flex items-center gap-2">
-        <span className="hidden rounded-lg border border-border bg-card px-2.5 py-1.5 font-mono text-xs text-muted-foreground sm:inline-flex">
+      <div className="flex flex-wrap items-center gap-2">
+        <Select
+          value={period}
+          onValueChange={(value) => {
+            if (value === "10d" || value === "30d") {
+              onPeriodChange(value);
+            }
+          }}
+        >
+          <SelectTrigger size="sm" aria-label="Select date range">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent align="end">
+            {PERIOD_OPTIONS.map((opt) => (
+              <SelectItem key={opt.value} value={opt.value}>
+                {opt.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+
+        <span className="hidden rounded-lg border border-border bg-card px-2.5 py-1 font-mono text-xs text-muted-foreground sm:inline-flex">
           INR
         </span>
-        <Button variant="outline" size="sm" onClick={handleExportCsv}>
-          <Download />
-          Export CSV
-        </Button>
+
+        <Tooltip>
+          <TooltipTrigger
+            render={
+              <Button variant="outline" size="sm" onClick={handleExportCsv} />
+            }
+          >
+            <Download />
+            Export CSV
+          </TooltipTrigger>
+          <TooltipContent>Download recent orders as CSV</TooltipContent>
+        </Tooltip>
       </div>
     </header>
   );

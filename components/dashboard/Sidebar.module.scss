@@ -154,6 +154,41 @@ $transition-fast: 140ms ease;
   }
 }
 
+.themeRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  font-size: 12.5px;
+  color: var(--muted-foreground);
+}
+
+.operatorRow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 8px;
+  border-radius: $item-radius;
+}
+
+.operatorMeta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+  min-width: 0;
+}
+
+.operatorName {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.operatorRole {
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
+
 .statusRow {
   display: flex;
   align-items: center;
