@@ -1,0 +1,120 @@
+$track-height: 7px;
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 8px;
+  margin: 0 -8px;
+  border-radius: 8px;
+  transition: background-color 140ms ease;
+
+  &:hover {
+    background-color: var(--muted);
+  }
+}
+
+.rowTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.labelGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.dotPrimary {
+  background-color: var(--primary);
+}
+
+.dotDark {
+  background-color: var(--foreground);
+}
+
+.dotMuted {
+  background-color: var(--muted-foreground);
+}
+
+.dotOutline {
+  background-color: transparent;
+  border: 1.5px solid var(--muted-foreground);
+}
+
+.name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.values {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.amount {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.share {
+  font-family: var(--font-mono), monospace;
+  font-size: 11.5px;
+  color: var(--muted-foreground);
+  width: 30px;
+  text-align: right;
+}
+
+.track {
+  width: 100%;
+  height: $track-height;
+  border-radius: 999px;
+  background-color: var(--muted);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.fillPrimary {
+  background-color: var(--primary);
+}
+
+.fillDark {
+  background-color: var(--foreground);
+}
+
+.fillMuted {
+  background-color: var(--muted-foreground);
+}
+
+.fillOutline {
+  background-color: color-mix(in oklch, var(--muted-foreground) 45%, transparent);
+}
+
+.meta {
+  font-size: 11.5px;
+  color: var(--muted-foreground);
+}
