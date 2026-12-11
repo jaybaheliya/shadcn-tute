@@ -23,7 +23,7 @@ export function ChannelBreakdown() {
     <Card id="channels" className="lg:col-span-5">
       <CardHeader>
         <CardTitle>Sales by channel</CardTitle>
-        <CardDescription>Share of the $14,820 period total</CardDescription>
+        <CardDescription>Share of the ₹2,14,800 period total</CardDescription>
       </CardHeader>
 
       <CardContent>
@@ -42,7 +42,7 @@ export function ChannelBreakdown() {
                   </div>
                   <div className={styles.values}>
                     <span className={styles.amount}>
-                      ${channel.amount.toLocaleString("en-US")}
+                      ₹{channel.amount.toLocaleString("en-IN")}
                     </span>
                     <span className={styles.share}>{channel.share}%</span>
                   </div>

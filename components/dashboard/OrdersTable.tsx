@@ -137,7 +137,11 @@ export function OrdersTable() {
                       {order.date}
                     </TableCell>
                     <TableCell className="text-right font-mono text-sm font-medium tabular-nums">
-                      ${order.amount.toFixed(2)}
+                      ₹
+                      {order.amount.toLocaleString("en-IN", {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2,
+                      })}
                     </TableCell>
                   </TableRow>
                 );

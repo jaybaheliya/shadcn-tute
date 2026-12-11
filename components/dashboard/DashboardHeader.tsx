@@ -6,7 +6,15 @@ import { RECENT_ORDERS, WORKSPACE } from "@/lib/dashboard-data";
 
 export function DashboardHeader() {
   function handleExportCsv() {
-    const header = ["Order ID", "Customer", "Email", "Item", "Status", "Date", "Amount"];
+    const header = [
+      "Order ID",
+      "Customer",
+      "Email",
+      "Item",
+      "Status",
+      "Date",
+      "Amount (INR)",
+    ];
     const rows = RECENT_ORDERS.map((order) => [
       order.id,
       order.customer,
@@ -26,7 +34,7 @@ export function DashboardHeader() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "kestrel-orders-dec-2026.csv";
+    link.download = "deccan-goods-orders-dec-2026.csv";
     link.click();
     URL.revokeObjectURL(url);
   }
@@ -47,7 +55,7 @@ export function DashboardHeader() {
 
       <div className="flex items-center gap-2">
         <span className="hidden rounded-lg border border-border bg-card px-2.5 py-1.5 font-mono text-xs text-muted-foreground sm:inline-flex">
-          USD
+          INR
         </span>
         <Button variant="outline" size="sm" onClick={handleExportCsv}>
           <Download />

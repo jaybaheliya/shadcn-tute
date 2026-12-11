@@ -16,8 +16,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Kestrel Goods — Overview",
-  description: "Static store overview dashboard built with shadcn, Tailwind CSS, and SCSS.",
+  title: "Deccan Goods — Overview",
+  description: "Static Indian store overview dashboard in INR built with shadcn, Tailwind CSS, and SCSS.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

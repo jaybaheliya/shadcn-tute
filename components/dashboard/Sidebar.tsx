@@ -30,11 +30,11 @@ export function Sidebar() {
       <div className={styles.top}>
         <div className={styles.brand}>
           <span className={styles.brandMark} aria-hidden="true">
-            K
+            D
           </span>
           <div className={styles.brandText}>
             <span className={styles.brandName}>{WORKSPACE.name}</span>
-            <span className={styles.brandSub}>Store admin</span>
+            <span className={styles.brandSub}>{WORKSPACE.location} · Admin</span>
           </div>
         </div>
 
