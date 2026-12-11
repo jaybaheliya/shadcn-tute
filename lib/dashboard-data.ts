@@ -32,6 +32,32 @@ export interface TargetProgressItem {
   value: number;
 }
 
+export interface TopProductItem {
+  sku: string;
+  name: string;
+  category: string;
+  price: number;
+  sold10d: number;
+  stock: number;
+  lowStock?: boolean;
+}
+
+export interface ActivityNotice {
+  id: string;
+  title: string;
+  detail: string;
+  time: string;
+}
+
+export const PAYMENT_METHODS = [
+  "UPI · GPay",
+  "UPI · PhonePe",
+  "Visa / Mastercard",
+  "HDFC NetBanking",
+  "COD Verified",
+  "NEFT Invoice",
+] as const;
+
 export interface OrderRecord {
   id: string;
   customer: string;
@@ -188,6 +214,80 @@ export const TARGET_PROGRESS: TargetProgressItem[] = [
     label: "Catalog in stock",
     currentLabel: "22 / 26 SKUs · 85%",
     value: 85,
+  },
+];
+
+export const TOP_PRODUCTS: TopProductItem[] = [
+  {
+    sku: "DG-104",
+    name: "Khadi Canvas Tote · Olive",
+    category: "Carry",
+    price: 1850,
+    sold10d: 42,
+    stock: 19,
+  },
+  {
+    sku: "DG-209",
+    name: "Machined Brass Pen · Raw",
+    category: "Desk",
+    price: 1450,
+    sold10d: 36,
+    stock: 28,
+  },
+  {
+    sku: "DG-312",
+    name: "Kansa Pour-Over Dripper",
+    category: "Kitchen",
+    price: 1620,
+    sold10d: 29,
+    stock: 4,
+    lowStock: true,
+  },
+  {
+    sku: "DG-118",
+    name: "Desk Mat + Brass Pen Tray",
+    category: "Desk",
+    price: 2490,
+    sold10d: 24,
+    stock: 11,
+  },
+  {
+    sku: "DG-405",
+    name: "Handbound Grid Notebook (3x)",
+    category: "Paper",
+    price: 780,
+    sold10d: 51,
+    stock: 64,
+  },
+  {
+    sku: "DG-502",
+    name: "Kullu Wool Cap · Charcoal",
+    category: "Apparel",
+    price: 950,
+    sold10d: 18,
+    stock: 3,
+    lowStock: true,
+  },
+];
+
+export const ACTIVITY_NOTICES: ActivityNotice[] = [
+  {
+    id: "n1",
+    title: "HDFC payout #882 queued",
+    detail: "₹34,200 scheduled for Dec 14 settlement.",
+    time: "18m ago",
+  },
+  {
+    id: "n2",
+    title: "Low stock: Kansa Pour-Over",
+    detail: "Only 4 units left in Bengaluru warehouse.",
+    time: "2h ago",
+  },
+  {
+    id: "n3",
+    title: "ORD-4828 pending payment",
+    detail: "Awaiting NetBanking confirmation from buyer.",
+    time: "4h ago",
   },
 ];
 

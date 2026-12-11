@@ -1,7 +1,24 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Check, Copy, Eye, MoreHorizontal, Search } from "lucide-react";
+import {
+  Check,
+  Copy,
+  Eye,
+  MoreHorizontal,
+  RotateCcw,
+  Search,
+} from "lucide-react";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -26,6 +43,7 @@ import {
   Sheet,
   SheetContent,
   SheetDescription,
+  SheetFooter,
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
@@ -38,11 +56,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import {
-  RECENT_ORDERS,
-  type OrderRecord,
-  type OrderStatus,
-} from "@/lib/dashboard-data";
+import type { OrderRecord, OrderStatus } from "@/lib/dashboard-data";
 
 type StatusFilter = "all" | OrderStatus;
 
@@ -62,15 +76,24 @@ function formatInr(amount: number) {
   })}`;
 }
 
-export function OrdersTable() {
+interface OrdersTableProps {
+  orders: OrderRecord[];
+  onRefundOrder: (orderId: string) => void;
+}
+
+export function OrdersTable({ orders, onRefundOrder }: OrdersTableProps) {
   const [status, setStatus] = useState<StatusFilter>("all");
   const [query, setQuery] = useState("");
-  const [selectedOrder, setSelectedOrder] = useState<OrderRecord | null>(null);
+  const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null);
+  const [refundTarget, setRefundTarget] = useState<OrderRecord | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  const selectedOrder =
+    orders.find((order) => order.id === selectedOrderId) ?? null;
 
   const filteredOrders = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return RECENT_ORDERS.filter((order) => {
+    return orders.filter((order) => {
       if (status !== "all" && order.status !== status) return false;
       if (!q) return true;
       return (
@@ -80,16 +103,25 @@ export function OrdersTable() {
         order.city.toLowerCase().includes(q)
       );
     });
-  }, [status, query]);
+  }, [orders, status, query]);
 
   async function handleCopyId(id: string) {
     try {
       await navigator.clipboard.writeText(id);
       setCopiedId(id);
-      window.setTimeout(() => setCopiedId((prev) => (prev === id ? null : prev)), 1500);
+      window.setTimeout(
+        () => setCopiedId((prev) => (prev === id ? null : prev)),
+        1500
+      );
     } catch {
       // Clipboard may be unavailable in restricted contexts
     }
+  }
+
+  function handleConfirmRefund() {
+    if (!refundTarget) return;
+    onRefundOrder(refundTarget.id);
+    setRefundTarget(null);
   }
 
   const gstBreakup = selectedOrder
@@ -106,7 +138,7 @@ export function OrdersTable() {
           <div className="space-y-1">
             <CardTitle>Recent orders</CardTitle>
             <CardDescription>
-              Showing {filteredOrders.length} of {RECENT_ORDERS.length} latest
+              Showing {filteredOrders.length} of {orders.length} latest
               transactions · click a row for receipt
             </CardDescription>
           </div>
@@ -169,7 +201,7 @@ export function OrdersTable() {
                     <TableRow
                       key={order.id}
                       className="cursor-pointer"
-                      onClick={() => setSelectedOrder(order)}
+                      onClick={() => setSelectedOrderId(order.id)}
                     >
                       <TableCell className="font-mono text-xs text-muted-foreground">
                         {order.id}
@@ -221,7 +253,7 @@ export function OrdersTable() {
                             <DropdownMenuLabel>{order.id}</DropdownMenuLabel>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem
-                              onClick={() => setSelectedOrder(order)}
+                              onClick={() => setSelectedOrderId(order.id)}
                             >
                               <Eye />
                               View receipt
@@ -234,6 +266,18 @@ export function OrdersTable() {
                                 ? "Copied ID"
                                 : "Copy order ID"}
                             </DropdownMenuItem>
+                            {order.status !== "refunded" && (
+                              <>
+                                <DropdownMenuSeparator />
+                                <DropdownMenuItem
+                                  variant="destructive"
+                                  onClick={() => setRefundTarget(order)}
+                                >
+                                  <RotateCcw />
+                                  Issue refund
+                                </DropdownMenuItem>
+                              </>
+                            )}
                           </DropdownMenuContent>
                         </DropdownMenu>
                       </TableCell>
@@ -249,7 +293,7 @@ export function OrdersTable() {
       <Sheet
         open={selectedOrder !== null}
         onOpenChange={(open) => {
-          if (!open) setSelectedOrder(null);
+          if (!open) setSelectedOrderId(null);
         }}
       >
         <SheetContent side="right">
@@ -321,10 +365,51 @@ export function OrdersTable() {
                   </div>
                 </div>
               </div>
+
+              {selectedOrder.status !== "refunded" && (
+                <SheetFooter>
+                  <Button
+                    variant="destructive"
+                    onClick={() => setRefundTarget(selectedOrder)}
+                  >
+                    <RotateCcw />
+                    Issue refund
+                  </Button>
+                </SheetFooter>
+              )}
             </>
           )}
         </SheetContent>
       </Sheet>
+
+      <AlertDialog
+        open={refundTarget !== null}
+        onOpenChange={(open) => {
+          if (!open) setRefundTarget(null);
+        }}
+      >
+        <AlertDialogContent size="sm">
+          <AlertDialogHeader>
+            <AlertDialogTitle>
+              Refund {refundTarget?.id}?
+            </AlertDialogTitle>
+            <AlertDialogDescription>
+              {refundTarget
+                ? `This marks ${formatInr(refundTarget.amount)} to ${refundTarget.customer} (${refundTarget.paymentMethod}) as refunded in this view.`
+                : ""}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              variant="destructive"
+              onClick={handleConfirmRefund}
+            >
+              Confirm refund
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </>
   );
 }
